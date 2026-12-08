@@ -1,0 +1,31 @@
+services:
+  razzbeary:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: razzbeary:mac
+    container_name: mac-razzbeary
+    restart: unless-stopped
+    init: true
+    user: "1000:1000"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 100
+    mem_limit: 512m
+    ports:
+      - "127.0.0.1:18004:8004"
+    env_file:
+      - /Users/vps/repos/local-hosting-runtime/private/razzbeary.env
+    environment:
+      PORT: "8004"
+      DATA_DIR: /data
+    labels:
+      com.fruitbasket.dashboard.app: razzbeary
+    volumes:
+      - ./movies.json:/app/movies.json
+      - ./users.json:/app/users.json
